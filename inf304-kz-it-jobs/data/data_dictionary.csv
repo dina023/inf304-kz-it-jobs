@@ -1,0 +1,57 @@
+table,column,type,unit,source,meaning
+"main_jobs.csv (Telegram, main table)",id,text,-,Telegram,Unique post id: channel + message id
+"main_jobs.csv (Telegram, main table)",channel,text,-,Telegram,Public channel the post came from (9 channels)
+"main_jobs.csv (Telegram, main table)",message_id,int,-,Telegram,Message number inside the channel
+"main_jobs.csv (Telegram, main table)",date,datetime,Asia/Almaty,Telegram,"Time the post was published, converted to Asia/Almaty"
+"main_jobs.csv (Telegram, main table)",text_clean,text,-,Telegram,"Post text with phones, e-mails and @usernames masked ([phone], [email], [user])"
+"main_jobs.csv (Telegram, main table)",views,int,views,Telegram,Number of views when collected
+"main_jobs.csv (Telegram, main table)",forwards,int,count,Telegram,Number of forwards when collected
+"main_jobs.csv (Telegram, main table)",reactions,int,count,Telegram,Sum of all reactions (0 if none)
+"main_jobs.csv (Telegram, main table)",has_media,int 0/1,flag,Telegram,"1 if the post has a photo, file or other media"
+"main_jobs.csv (Telegram, main table)",collected_at,datetime,UTC (script clock),Collection script,When the row was collected
+"main_jobs.csv (Telegram, main table)",is_generated,int 0/1,flag,Cleaning,1 = synthetic row; always 0 (all rows are real)
+"main_jobs.csv (Telegram, main table)",year,int,year,Derived from date,Year of the post
+"main_jobs.csv (Telegram, main table)",month,text YYYY-MM,month,Derived from date,Month of the post
+"main_jobs.csv (Telegram, main table)",weekday,text,day name,Derived from date,Day of the week
+"main_jobs.csv (Telegram, main table)",hour,int 0-23,hour,Derived from date,"Hour of the day, Asia/Almaty"
+"main_jobs.csv (Telegram, main table)",text_norm,text,-,Cleaning (regex),"text_clean without links, emojis and extra symbols"
+"main_jobs.csv (Telegram, main table)",text_low,text,-,Cleaning,text_norm in lower case (used for regex features)
+"main_jobs.csv (Telegram, main table)",views_capped,float,views,Cleaning,views capped at the 99th percentile (15301)
+"main_jobs.csv (Telegram, main table)",log_views,float,log(1+views),Cleaning,np.log1p of views_capped
+"main_jobs.csv (Telegram, main table)",city,text,-,Regex on text,"Almaty, Astana, Shymkent, Karaganda, Aktobe, Atyrau, Aktau or Unknown (first match wins)"
+"main_jobs.csv (Telegram, main table)",is_remote,int 0/1,flag,Regex on text,1 if the post mentions remote work
+"main_jobs.csv (Telegram, main table)",ai_mention,int 0/1,flag,Regex on text,"1 if the post mentions AI, LLM, GPT, ChatGPT, Copilot, нейросеть, ИИ and similar terms"
+"main_jobs.csv (Telegram, main table)",level,text,-,Regex on text,"Junior, Middle, Senior, Multiple (more than one level found) or Unknown"
+"main_jobs.csv (Telegram, main table)",skill_python,int 0/1,flag,Regex on text,1 if the post mentions the skill 'python'
+"main_jobs.csv (Telegram, main table)",skill_javascript,int 0/1,flag,Regex on text,1 if the post mentions the skill 'javascript'
+"main_jobs.csv (Telegram, main table)",skill_typescript,int 0/1,flag,Regex on text,1 if the post mentions the skill 'typescript'
+"main_jobs.csv (Telegram, main table)",skill_java,int 0/1,flag,Regex on text,1 if the post mentions the skill 'java'
+"main_jobs.csv (Telegram, main table)",skill_csharp,int 0/1,flag,Regex on text,1 if the post mentions the skill 'csharp'
+"main_jobs.csv (Telegram, main table)",skill_cpp,int 0/1,flag,Regex on text,1 if the post mentions the skill 'cpp'
+"main_jobs.csv (Telegram, main table)",skill_php,int 0/1,flag,Regex on text,1 if the post mentions the skill 'php'
+"main_jobs.csv (Telegram, main table)",skill_go,int 0/1,flag,Regex on text,1 if the post mentions the skill 'go'
+"main_jobs.csv (Telegram, main table)",skill_kotlin,int 0/1,flag,Regex on text,1 if the post mentions the skill 'kotlin'
+"main_jobs.csv (Telegram, main table)",skill_swift,int 0/1,flag,Regex on text,1 if the post mentions the skill 'swift'
+"main_jobs.csv (Telegram, main table)",skill_react,int 0/1,flag,Regex on text,1 if the post mentions the skill 'react'
+"main_jobs.csv (Telegram, main table)",skill_vue,int 0/1,flag,Regex on text,1 if the post mentions the skill 'vue'
+"main_jobs.csv (Telegram, main table)",skill_angular,int 0/1,flag,Regex on text,1 if the post mentions the skill 'angular'
+"main_jobs.csv (Telegram, main table)",skill_sql,int 0/1,flag,Regex on text,1 if the post mentions the skill 'sql'
+"main_jobs.csv (Telegram, main table)",skill_docker,int 0/1,flag,Regex on text,1 if the post mentions the skill 'docker'
+"main_jobs.csv (Telegram, main table)",skill_kubernetes,int 0/1,flag,Regex on text,1 if the post mentions the skill 'kubernetes'
+"main_jobs.csv (Telegram, main table)",skill_aws,int 0/1,flag,Regex on text,1 if the post mentions the skill 'aws'
+"main_jobs.csv (Telegram, main table)",skill_git,int 0/1,flag,Regex on text,1 if the post mentions the skill 'git'
+"main_jobs.csv (Telegram, main table)",skill_linux,int 0/1,flag,Regex on text,1 if the post mentions the skill 'linux'
+"main_jobs.csv (Telegram, main table)",skill_devops,int 0/1,flag,Regex on text,1 if the post mentions the skill 'devops'
+"main_jobs.csv (Telegram, main table)",skill_qa,int 0/1,flag,Regex on text,1 if the post mentions the skill 'qa'
+"main_jobs.csv (Telegram, main table)",skill_data_analysis,int 0/1,flag,Regex on text,1 if the post mentions the skill 'data_analysis'
+"main_jobs.csv (Telegram, main table)",skill_ml,int 0/1,flag,Regex on text,1 if the post mentions the skill 'ml'
+skills_long.csv,id / city / level / ai_mention / month / channel,"text, int",-,main_jobs,One row per post-skill pair (melt of the 23 skill_* columns)
+skills_long.csv,skill,text,-,main_jobs,Skill name without the skill_ prefix
+"github_city_language_counts.csv (GitHub, second source)",city,text,-,GitHub API,City found in the public profile location (profiles only; no names or ids saved)
+"github_city_language_counts.csv (GitHub, second source)",repo_language,text,-,GitHub API,Main language of a public repository
+"github_city_language_counts.csv (GitHub, second source)",repo_count,int,repositories,GitHub API,Number of repositories in the city with this language (not number of developers)
+github_repos_raw.csv (raw GitHub),"city, repo_language",text,-,GitHub API,One row per repository: city and language only
+skill_demand_vs_github.csv (merge),"city, skill, repo_language",text,-,merge,Telegram city x skill joined with GitHub city x language
+skill_demand_vs_github.csv (merge),job_posts,int,posts,Telegram,Posts in the city that mention the skill
+skill_demand_vs_github.csv (merge),repo_count,int,repositories,GitHub,Repositories in the city with this language
+skill_demand_vs_github.csv (merge),"job_share, repo_share",float,fraction (0-1),derived,Share inside the city of job posts / repositories (transform)

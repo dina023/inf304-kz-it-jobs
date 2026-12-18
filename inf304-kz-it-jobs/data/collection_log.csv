@@ -1,0 +1,5 @@
+source,method,date,script,raw_file,rows_and_notes
+Telegram (main),Web API (Telethon) + SQLite,2026-12-17 (13:05-13:06 by collected_at),collection/collect_telegram.py,data/raw/telegram_posts_team.csv,8252 posts from 9 public channels; 7211 rows after cleaning
+GitHub (second source),Web API (GitHub REST),date: fill in,collection/collect_github_repos.py,data/raw/github_repos_raw.csv,"4438 users found, random sample of about 600 checked; 7111 repository rows (city, language only); 328 city x language rows after aggregation"
+Jooble (backup only),Web API,date: fill in,collection/collect_jooble.py,not in this repository,"Not merged into the main table; team notes mention 687 vacancies, add the raw file or the real number here"
+hh.kz (not used),Web API,-,collection/collect_hh.py,-,Script kept for reference; no data from it is used
