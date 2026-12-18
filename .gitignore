@@ -1,0 +1,15 @@
+tg_session.session
+*.session
+*.session-journal
+private/
+.env
+*.key
+*.pem
+*.db
+data/raw/telegram_posts_raw.csv
+data/clean/github_users_raw.csv
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
