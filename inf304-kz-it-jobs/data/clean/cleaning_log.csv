@@ -1,9 +1,0 @@
-step,rows_before,rows_after,rows_changed,note
-date -> datetime (Asia/Almaty),8252,8252,0,0 invalid dates
-text regex cleaning,8252,8252,0,8234 rows had their text modified
-remove too-short posts (<30 chars),8252,8174,78,
-keep vacancy-like posts,8174,7785,389,
-duplicate posts (identical text),7785,7211,574,
-fill missing views/reactions/forwards,7211,7211,0,0 views filled
-views outliers (99th percentile),7211,7211,0,73 values capped at 15301
-GitHub: nulls and duplicates,328,328,0,

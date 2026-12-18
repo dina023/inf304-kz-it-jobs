@@ -20,7 +20,7 @@ import requests
 import pandas as pd
 
 # ======================= БАПТАУЛАР =======================
-CONTACT = "zhumataydina@gmail.com"   # User-Agent ішіне қойылады
+CONTACT = ""   # User-Agent ішіне қойылады
 HH_TOKEN = os.environ.get("HH_TOKEN", "")  # қажет болса ғана (403 берсе)
 AREA = 40            # 40 = Қазақстан
 PERIOD = 30          # соңғы 30 күн
